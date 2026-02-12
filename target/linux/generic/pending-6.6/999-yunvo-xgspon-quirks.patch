@@ -1,0 +1,12 @@
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -510,6 +510,9 @@
+ 	SFP_QUIRK_F("OEM", "RTSFP-10G", sfp_fixup_rollball_cc),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10", sfp_fixup_rollball),
+ 	SFP_QUIRK_F("Turris", "RTSFP-10G", sfp_fixup_rollball),
++
++	// Yunvo XG-PON/XGS-PON ONU Stick SFP+ generic module with 8311 firmware
++	SFP_QUIRK_F("YV", "YV-XGSPON-Stick", sfp_fixup_ignore_tx_fault),
+ };
+ 
+ static size_t sfp_strlen(const char *str, size_t maxlen)
